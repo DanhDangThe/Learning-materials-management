@@ -7,5 +7,9 @@
     <class>com.lna.pojo.LearningLevel</class>
     <class>com.lna.pojo.Material</class>
     <class>com.lna.pojo.Subject</class>
+    <class>com.lna.pojo.Classroom</class>
+    <class>com.lna.pojo.MaterialFeedback</class>
+    <class>com.lna.pojo.ChatMessage</class>
+    <class>com.lna.pojo.Enrollment</class>
   </persistence-unit>
 </persistence>

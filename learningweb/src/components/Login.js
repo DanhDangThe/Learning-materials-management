@@ -17,60 +17,76 @@ const Login = () => {
         type: "password"
     }];
 
-    const [user, setUser] = useState({});
+    // Khởi tạo giá trị mặc định cho user
+    const [user, setUser] = useState({ username: '', password: '' });
     const [loading, setLoading] = useState(false);
     const [err, setErr] = useState();
     const nav = useNavigate();
     const [,dispatch] = useContext(MyUserContext);
     const [q] = useSearchParams();
 
+    // Sửa validate để kiểm tra cả undefined và rỗng
     const validate = () => {
-        if (user.username === '' || user.password === '') {
+        if (!user.username || !user.password) {
             setErr("Vui lòng nhập username và password!");
             return false;
         }
-
         return true;
     }
 
+    // Bổ sung bắt lỗi và trạng thái loading
     const login = async (e) => {
         e.preventDefault();
+        setErr(null);
+        setLoading(true);
         if (validate()) {
-            let res = await Apis.post(endpoints['login'], {
-                ...user
-            });
-            console.info(res.data)
-            cookie.save('token', res.data.token);
+            try {
+                let res = await Apis.post(endpoints['login'], { ...user });
+                cookie.save('token', res.data.token);
 
-            const u = await authApis().get(endpoints['profile']);
+                const u = await authApis().get(endpoints['profile']);
+                dispatch({
+                    "type": "login",
+                    "payload": u.data
+                });
 
-            console.info(u.data);  
-
-            dispatch({
-                "type": "login",
-                "payload": u.data
-            });
-
-            let next = q.get('next')
-            nav(next === null?"/":next);
+                let next = q.get('next')
+                nav(next === null ? "/" : next);
+            } catch (error) {
+                setErr(error.response?.data || "Đăng nhập thất bại!");
+            } finally {
+                setLoading(false);
+            }
+        } else {
+            setLoading(false);
         }
     }
+
     return (
-                <>
+        <>
             <h1 className="text-center text-success mt-1">ĐĂNG NHẬP</h1>
 
             {err && <Alert variant="danger" className="mt-2">{err}</Alert>}
 
             <Form onSubmit={login}>
-                {info.map(i => <Form.Group key={i.field} className="mb-3" controlId={i.field}>
-                                <Form.Label>{i.title}</Form.Label>
-                                <Form.Control value={user[i.field]} onChange={e => setUser({...user, [i.field]: e.target.value})} type={i.type} placeholder={i.title} required />
-                            </Form.Group>)}
+                {info.map(i => (
+                    <Form.Group key={i.field} className="mb-3" controlId={i.field}>
+                        <Form.Label>{i.title}</Form.Label>
+                        <Form.Control
+                            value={user[i.field]}
+                            onChange={e => setUser({ ...user, [i.field]: e.target.value })}
+                            type={i.type}
+                            placeholder={i.title}
+                            required
+                        />
+                    </Form.Group>
+                ))}
 
-                {loading?<MySpinner />:<Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                    <Button variant="success" type="submit">Đăng nhập</Button>
-                </Form.Group>}
-                
+                {loading ? <MySpinner /> :
+                    <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
+                        <Button variant="success" type="submit">Đăng nhập</Button>
+                    </Form.Group>
+                }
             </Form>
         </>
     );

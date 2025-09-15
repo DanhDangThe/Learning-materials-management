@@ -8,7 +8,7 @@ import Register from "./components/Register";
 import Login from "./components/Login";
 import { MyUserContext } from "./configs/MyContexts";
 import { useReducer } from "react";
-import MyUserReducer from "./reducers/MyUserReducer";
+import MyUserReducer from "./reducers/MyUserReducer.js";
 
 
 const App = () => {

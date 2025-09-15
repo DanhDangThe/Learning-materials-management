@@ -4,6 +4,7 @@
  */
 package com.lna.pojo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -17,7 +18,9 @@ import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import jakarta.xml.bind.annotation.XmlTransient;
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.Date;
 import java.util.Set;
 
@@ -38,6 +41,15 @@ import java.util.Set;
     @NamedQuery(name = "User.findByUserRole", query = "SELECT u FROM User u WHERE u.userRole = :userRole"),
     @NamedQuery(name = "User.findByAvatar", query = "SELECT u FROM User u WHERE u.avatar = :avatar")})
 public class User implements Serializable {
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "userId")
+    private Collection<MaterialFeedback> materialFeedbackCollection;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "teacherId")
+    private Collection<Classroom> classroomCollection;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "senderId")
+    private Collection<ChatMessage> chatMessageCollection;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "studentId")
+    private Collection<Enrollment> enrollmentCollection;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -147,7 +159,7 @@ public class User implements Serializable {
     public void setAvatar(String avatar) {
         this.avatar = avatar;
     }
-
+    @JsonIgnore
     public Set<Material> getMaterialSet() {
         return materialSet;
     }
@@ -180,5 +192,45 @@ public class User implements Serializable {
     public String toString() {
         return "com.lna.pojo.User[ id=" + id + " ]";
     }
-    
+
+    @JsonIgnore
+    @XmlTransient
+    public Collection<MaterialFeedback> getMaterialFeedbackCollection() {
+        return materialFeedbackCollection;
+    }
+
+    public void setMaterialFeedbackCollection(Collection<MaterialFeedback> materialFeedbackCollection) {
+        this.materialFeedbackCollection = materialFeedbackCollection;
+    }
+
+    @JsonIgnore
+    @XmlTransient
+    public Collection<Classroom> getClassroomCollection() {
+        return classroomCollection;
+    }
+
+    public void setClassroomCollection(Collection<Classroom> classroomCollection) {
+        this.classroomCollection = classroomCollection;
+    }
+
+    @JsonIgnore
+    @XmlTransient
+    public Collection<ChatMessage> getChatMessageCollection() {
+        return chatMessageCollection;
+    }
+
+    public void setChatMessageCollection(Collection<ChatMessage> chatMessageCollection) {
+        this.chatMessageCollection = chatMessageCollection;
+    }
+
+    @JsonIgnore
+    @XmlTransient
+    public Collection<Enrollment> getEnrollmentCollection() {
+        return enrollmentCollection;
+    }
+
+    public void setEnrollmentCollection(Collection<Enrollment> enrollmentCollection) {
+        this.enrollmentCollection = enrollmentCollection;
+    }
+
 }
