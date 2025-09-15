@@ -5,6 +5,7 @@
 package com.lna.pojo;
 
 import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -15,12 +16,15 @@ import jakarta.persistence.Lob;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
 import jakarta.persistence.Transient;
+import jakarta.xml.bind.annotation.XmlTransient;
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.Date;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -40,6 +44,9 @@ import org.springframework.web.multipart.MultipartFile;
     @NamedQuery(name = "Material.findByUpdatedAt", query = "SELECT m FROM Material m WHERE m.updatedAt = :updatedAt"),
     @NamedQuery(name = "Material.findByStatus", query = "SELECT m FROM Material m WHERE m.status = :status")})
 public class Material implements Serializable {
+
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "materialId")
+    private Collection<MaterialFeedback> materialFeedbackCollection;
 
     private static final long serialVersionUID = 1L;
     @Id
@@ -229,6 +236,15 @@ public void setDefaultUploader() {
      */
     public void setFile(MultipartFile file) {
         this.file = file;
+    }
+
+    @XmlTransient
+    public Collection<MaterialFeedback> getMaterialFeedbackCollection() {
+        return materialFeedbackCollection;
+    }
+
+    public void setMaterialFeedbackCollection(Collection<MaterialFeedback> materialFeedbackCollection) {
+        this.materialFeedbackCollection = materialFeedbackCollection;
     }
     
 }
