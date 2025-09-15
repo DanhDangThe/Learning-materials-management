@@ -1,0 +1,100 @@
+<!<!doctype html>
+
+<style>
+    .dropdown-submenu {
+        position: relative;
+    }
+
+    .dropdown-submenu > .dropdown-menu {
+        top: 0;
+        left: 100%;
+        margin-top: -1px;
+        display: none;
+    }
+
+    .dropdown-submenu:hover > .dropdown-menu {
+        display: block;
+    }
+
+</style>
+
+<html  xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Trang chu</title>
+    <th:context th:replace="base :: resoures"></th:context>
+    </head>
+    <body>
+        <div th:replace="base :: header">
+            
+        </div>
+    
+    <main class="Container">
+        <h1 class="text-info text-center mt-2">QUẢN LÝ TÀI LIỆU</h1>
+        <div class="mt-2 mb-2">
+            <a th:href="@{/materials}" class="btn btn-success">Thêm tài liệu</a>
+        </div>
+        <div class="container mt-3">
+            <form th:action="@{/}" method="get" class="row g-3 align-items-center">
+                <input type="hidden" name="topicId" th:value="${param.topicId}">
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <select class="form-select" id="sel1" name="levelId">
+                            <option value="">-- Chọn level --</option>
+                            <option th:each="lv : ${learningLevel}" 
+                                    th:value="${lv.id}" 
+                                    th:text="${lv.name}">
+                            </option>
+                        </select>
+                        <label for="sel1">Chọn level</label>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="form-floating">
+                        <input type="text" class="form-control" id="kw" placeholder="Nhập từ khóa" name="kw">
+                        <label for="kw">Từ khóa</label>
+                    </div>
+                </div>
+
+                <div class="col-md-4 d-flex align-items-center">
+                    <button type="submit" class="btn btn-primary w-100">Lọc</button>
+                </div>
+            </form>
+        </div>
+
+        <table class="table">
+            <tr>
+                <th>Tên</th>
+                <th>Mô tả</th>
+                <th>Topic</th>
+                <th>Level</th>
+                <th>Cập nhất gần nhất</th>
+                <th>Xem tài liệu</th>
+                <th></th>
+            </tr>
+            <tr th:each="m: ${materials}">
+                <td th:text="${m.name}"></td>
+                <td th:text="${m.description}"></td>
+                <td th:text="${m.topicId.name}"></td>
+                <td th:text="${m.levelId.name}"></td>
+                <td th:text="${m.updatedAt}"></td>
+                <td>
+                <a th:if="${m.fileUrl != null}" 
+                   th:href="${m.fileUrl}" 
+                   target="_blank" 
+                   class="btn btn-sm btn-info">
+                    Xem
+                </a>
+                <span th:if="${m.fileUrl == null}" class="text-muted">Chưa có file</span>
+            </td>
+                <td>
+                    <a th:href="@{'/materials/' + ${m.id}}" class="Btn btn-info">Cập nhật</a>
+                    <button class="btn btn-danger">Xóa</button>
+                </td>
+            </tr>
+        </table>
+    </main>
+        <div th:replace="base :: footer"></div>
+        </body>
+</html>
+
