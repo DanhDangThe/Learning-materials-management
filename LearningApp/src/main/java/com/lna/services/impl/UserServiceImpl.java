@@ -29,43 +29,46 @@ import org.springframework.web.multipart.MultipartFile;
  * @author LAPTOP
  */
 @Service
-public class UserServiceImpl implements UserService{
-    
-     @Autowired
+public class UserServiceImpl implements UserService {
+
+    @Autowired
     private UserRepository userRepo;
-     @Autowired
+    @Autowired
     private BCryptPasswordEncoder passwordEncoder;
-     @Autowired
+    @Autowired
     private Cloudinary cloudinary;
-     
+
     @Override
     public User getUserByUsername(String username) {
         return this.userRepo.getUserByUsername(username);
     }
 
-    
-
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-            User u = this.getUserByUsername(username);
+        User u = this.getUserByUsername(username);
         if (u == null) {
             throw new UsernameNotFoundException("Invalid username!");
         }
-         Set<GrantedAuthority> authorities = new HashSet<>();
+        Set<GrantedAuthority> authorities = new HashSet<>();
         authorities.add(new SimpleGrantedAuthority(u.getUserRole()));
-        
+
         return new org.springframework.security.core.userdetails.User(
                 u.getUsername(), u.getPassword(), authorities);
     }
 
-     @Override
+    @Override
     public User addUser(Map<String, String> params, MultipartFile avatar) {
         User u = new User();
+        u.setName(params.get("name"));
         u.setEmail(params.get("email"));
         u.setUsername(params.get("username"));
         u.setPassword(this.passwordEncoder.encode(params.get("password")));
-        u.setUserRole("ROLE_USER");
-        
+        String role = params.get("role");
+        if (role == null || role.isEmpty()) {
+            role = "ROLE_USER"; 
+        }
+        u.setUserRole(role);
+
         if (!avatar.isEmpty()) {
             try {
                 Map res = cloudinary.uploader().upload(avatar.getBytes(), ObjectUtils.asMap("resource_type", "auto"));
@@ -74,13 +77,13 @@ public class UserServiceImpl implements UserService{
                 Logger.getLogger(MaterialServiceImpl.class.getName()).log(Level.SEVERE, null, ex);
             }
         }
-        
+
         return this.userRepo.addUser(u);
     }
-    
-     @Override
+
+    @Override
     public boolean authenticate(String username, String password) {
         return this.userRepo.authenticate(username, password);
     }
-    
+
 }

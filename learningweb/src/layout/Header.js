@@ -1,9 +1,12 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Button, Container, Form, Nav, Navbar, NavDropdown } from "react-bootstrap";
 import Apis, { endpoints } from "../configs/Apis";
+import { Link } from "react-router-dom";
+import { MyUserContext } from "../configs/MyContexts";
 
 const Header = () => {
     const [subjects, setSubjects] = useState([]);
+    const [user, dispatch] = useContext(MyUserContext);
 
     const loadSubjects = async () => {
         let res = await Apis.get(endpoints['subjects']);
@@ -33,6 +36,14 @@ const Header = () => {
                             <Nav.Link href="#" disabled>
                                 Link
                             </Nav.Link>
+                            {user===null?<>
+                            <Link className="nav-link text-success" to="/register">Đăng ký</Link>
+                            <Link className="nav-link text-danger" to="/login">Đăng nhập</Link>
+                        </>:<>
+                            <Link className="nav-link text-success" to="/">Chào {user.username}</Link>
+                            <Button variant="danger">Đăng xuất</Button>
+                        </>}
+                
                         </Nav>
                         <Form className="d-flex">
                             <Form.Control

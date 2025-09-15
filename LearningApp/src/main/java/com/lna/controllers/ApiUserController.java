@@ -35,8 +35,9 @@ public class ApiUserController {
     @Autowired
     private UserService userDetailsService;
     
-    @PostMapping(path="/user", consumes = MediaType.MULTIPART_FORM_DATA_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<User> create(@RequestParam Map<String, String> info,@RequestParam MultipartFile avatar ){
+    @PostMapping(path="/users", consumes = MediaType.MULTIPART_FORM_DATA_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<User> create(@RequestParam Map<String, String> info,
+            @RequestParam(value = "avatar") MultipartFile avatar ){
         User u  = this.userDetailsService.addUser(info, avatar);
         return new ResponseEntity<>(u, HttpStatus.CREATED);
     }
@@ -58,7 +59,6 @@ public class ApiUserController {
     @RequestMapping("/secure/profile")
     @ResponseBody
     @CrossOrigin
-    
     public ResponseEntity<User> getProfile(Principal principal) {
         return new ResponseEntity<>(this.userDetailsService.getUserByUsername(principal.getName()), HttpStatus.OK);
     }
