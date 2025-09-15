@@ -44,5 +44,11 @@ public class UserRepositoryImpl implements UserRepository {
         s.persist(u);
         return u;
     }
+    
+    public boolean authenticate(String username, String password) {
+        User u = this.getUserByUsername(username);
+
+        return this.passwordEncoder.matches(password, u.getPassword());
+    }
 
 }
