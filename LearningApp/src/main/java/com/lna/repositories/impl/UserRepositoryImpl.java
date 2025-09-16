@@ -7,6 +7,7 @@ package com.lna.repositories.impl;
 import com.lna.pojo.User;
 import com.lna.repositories.UserRepository;
 import jakarta.persistence.Query;
+import java.util.List;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
@@ -24,11 +25,10 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Autowired
     private LocalSessionFactoryBean factory;
-    
+
     @Autowired
     private BCryptPasswordEncoder passwordEncoder;
 
-    
     @Override
     public User getUserByUsername(String username) {
         Session s = this.factory.getObject().getCurrentSession();
@@ -44,11 +44,19 @@ public class UserRepositoryImpl implements UserRepository {
         s.persist(u);
         return u;
     }
-    
+
     public boolean authenticate(String username, String password) {
         User u = this.getUserByUsername(username);
 
         return this.passwordEncoder.matches(password, u.getPassword());
+    }
+
+    @Override
+    public List<User> getUsersByRole(String role) {
+        Session s = factory.getObject().getCurrentSession();
+        Query q = s.createNamedQuery("User.findByUserRole", User.class);
+        q.setParameter("userRole", role);
+        return q.getResultList();
     }
 
 }

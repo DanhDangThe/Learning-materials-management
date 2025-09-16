@@ -34,7 +34,9 @@ import java.util.Date;
 @NamedQueries({
     @NamedQuery(name = "ChatMessage.findAll", query = "SELECT c FROM ChatMessage c"),
     @NamedQuery(name = "ChatMessage.findById", query = "SELECT c FROM ChatMessage c WHERE c.id = :id"),
-    @NamedQuery(name = "ChatMessage.findBySentAt", query = "SELECT c FROM ChatMessage c WHERE c.sentAt = :sentAt")})
+    @NamedQuery(name = "ChatMessage.findBySentAt", query = "SELECT c FROM ChatMessage c WHERE c.sentAt = :sentAt"),
+    @NamedQuery(name = "ChatMessage.findByClassroom",query = "SELECT c FROM ChatMessage c WHERE c.classroomId.id = :classroomId ORDER BY c.sentAt ASC"
+    )})
 public class ChatMessage implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -135,5 +137,5 @@ public class ChatMessage implements Serializable {
     public String toString() {
         return "com.lna.pojo.ChatMessage[ id=" + id + " ]";
     }
-    
+
 }

@@ -5,6 +5,7 @@
 package com.lna.repositories;
 
 import com.lna.pojo.User;
+import java.util.List;
 
 /**
  *
@@ -14,4 +15,5 @@ public interface UserRepository {
     User getUserByUsername(String username);
     User addUser(User u);
     boolean authenticate(String username, String password);
+    List<User> getUsersByRole(String role);
 }

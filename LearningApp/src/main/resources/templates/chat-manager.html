@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat Room</title>
+    <style>
+        #chat-box {
+            height: 400px;
+            overflow-y: scroll;
+            border: 1px solid #ccc;
+            padding: 10px;
+        }
+        .message {
+            margin-bottom: 10px;
+        }
+        .sender {
+            font-weight: bold;
+        }
+        .time {
+            font-size: 0.8em;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+    <h2>Classroom: <span th:text="${classroom.name}"></span></h2>
+
+    <div id="chat-box">
+        <div th:each="msg : ${messages}" class="message">
+            <!-- Sửa fullName thành name -->
+            <span class="sender" th:text="${msg.senderId.name}">Sender</span>:
+            <span th:text="${msg.message}">Message</span>
+            <div class="time" th:text="${#dates.format(msg.sentAt, 'dd/MM/yyyy HH:mm:ss')}">Time</div>
+        </div>
+    </div>
+
+    <form th:action="@{'/admin/chat/' + ${classroom.id} + '/send'}" method="post">
+        <textarea name="message" placeholder="Nhập tin nhắn..." required></textarea>
+        <br>
+        <button type="submit">Gửi</button>
+    </form>
+
+    <script>
+        // Tự scroll xuống cuối chat-box khi load trang
+        const chatBox = document.getElementById('chat-box');
+        chatBox.scrollTop = chatBox.scrollHeight;
+    </script>
+</body>
+</html>
