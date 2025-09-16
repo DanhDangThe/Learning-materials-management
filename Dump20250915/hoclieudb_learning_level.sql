@@ -29,16 +29,6 @@ CREATE TABLE `learning_level` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `learning_level`
---
-
-LOCK TABLES `learning_level` WRITE;
-/*!40000 ALTER TABLE `learning_level` DISABLE KEYS */;
-INSERT INTO `learning_level` VALUES (1,'Cơ bản','Kiến thức nền tảng cho người mới học'),(2,'Trung cấp','Kiến thức ở mức độ trung bình'),(3,'Nâng cao','Kiến thức chuyên sâu dành cho người đã có nền tảng'),(4,'Chuyên gia','Tài liệu nghiên cứu, nâng cao kiến thức ở mức chuyên gia');
-/*!40000 ALTER TABLE `learning_level` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -49,4 +39,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-09-16  6:46:26
+-- Dump completed on 2025-09-16 23:25:44

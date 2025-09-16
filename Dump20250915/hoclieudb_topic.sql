@@ -32,16 +32,6 @@ CREATE TABLE `topic` (
   CONSTRAINT `topic_ibfk_1` FOREIGN KEY (`subject_id`) REFERENCES `subject` (`id`) ON DELETE CASCADE ON UPDATE CASCADE
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `topic`
---
-
-LOCK TABLES `topic` WRITE;
-/*!40000 ALTER TABLE `topic` DISABLE KEYS */;
-INSERT INTO `topic` VALUES (1,1,'Đại số','Các kiến thức về đại số tuyến tính, ma trận'),(2,1,'Giải tích','Giới hạn, đạo hàm, tích phân và ứng dụng'),(3,1,'Xác suất thống kê','Lý thuyết xác suất và thống kê ứng dụng'),(4,2,'Cơ học cổ điển','Động lực học, tĩnh học, cơ học chất lưu'),(5,2,'Điện từ học','Điện trường, từ trường và sóng điện từ'),(6,3,'Lập trình Java','Ngôn ngữ lập trình Java cơ bản và nâng cao'),(7,3,'Cơ sở dữ liệu','SQL, mô hình dữ liệu và quản trị CSDL'),(8,3,'Mạng máy tính','Nguyên lý mạng, TCP/IP, bảo mật mạng'),(9,4,'Ngữ pháp cơ bản','Các thì, cấu trúc câu cơ bản'),(10,4,'Tiếng Anh chuyên ngành CNTT','Thuật ngữ và kỹ năng đọc hiểu tài liệu CNTT'),(11,5,'Kinh tế vi mô','Cung cầu, thị trường và hành vi người tiêu dùng'),(12,5,'Kinh tế vĩ mô','GDP, lạm phát, thất nghiệp và chính sách tiền tệ');
-/*!40000 ALTER TABLE `topic` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -52,4 +42,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-09-16  6:46:26
+-- Dump completed on 2025-09-16 23:25:44

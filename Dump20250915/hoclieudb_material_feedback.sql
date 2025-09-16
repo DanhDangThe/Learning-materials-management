@@ -37,15 +37,6 @@ CREATE TABLE `material_feedback` (
   CONSTRAINT `material_feedback_ibfk_2` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
-
---
--- Dumping data for table `material_feedback`
---
-
-LOCK TABLES `material_feedback` WRITE;
-/*!40000 ALTER TABLE `material_feedback` DISABLE KEYS */;
-/*!40000 ALTER TABLE `material_feedback` ENABLE KEYS */;
-UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -56,4 +47,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-09-16  6:46:26
+-- Dump completed on 2025-09-16 23:25:44
