@@ -11,5 +11,10 @@
     <class>com.lna.pojo.MaterialFeedback</class>
     <class>com.lna.pojo.ChatMessage</class>
     <class>com.lna.pojo.Enrollment</class>
+    <class>com.lna.pojo.Exam</class>
+    <class>com.lna.pojo.Answer</class>
+    <class>com.lna.pojo.Question</class>
+    <class>com.lna.pojo.ExamAttempt</class>
+    <class>com.lna.pojo.ExamAttempt_1</class>
   </persistence-unit>
 </persistence>

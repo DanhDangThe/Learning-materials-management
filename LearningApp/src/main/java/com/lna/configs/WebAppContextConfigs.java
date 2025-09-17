@@ -26,7 +26,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @EnableTransactionManagement
 @ComponentScan(basePackages = {
     "com.lna.controllers",
-    "com.lna.configs",
     "com.lna.repositories",
     "com.lna.services",})
 public class WebAppContextConfigs implements WebMvcConfigurer {

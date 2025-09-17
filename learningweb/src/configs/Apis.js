@@ -4,11 +4,15 @@ const BASE_URL = 'http://localhost:8080/LearningApp/api/';
 
 export const endpoints = {
     'subjects': '/subjects',
-    'topics': '/topics',
+    topicsBySubject: (subjectId) => `/topics?subjectId=${subjectId}`,
     'materials': '/materials',
     'register': '/users',
     'login': '/login',
-    'profile': '/secure/profile'
+    'profile': '/secure/profile',
+    'exams': '/exams',
+    'questions': '/questions',
+    'answers': '/answers',
+    'examAttempts': "/secure/exam-attempts",
 } 
 export const authApis = () => {
     return axios.create({

@@ -6,6 +6,7 @@ import { MyUserContext } from "../configs/MyContexts";
 
 const Header = () => {
     const [subjects, setSubjects] = useState([]);
+    const [topics, setTopics] = useState([]);
     const [user, dispatch] = useContext(MyUserContext);
 
     const loadSubjects = async () => {
@@ -16,6 +17,13 @@ const Header = () => {
     useEffect(() => {
         loadSubjects();
     }, []);
+
+    const loadTopics = async (subjectId) => {
+    if (topics[subjectId]) return;
+
+    let res = await Apis.get(endpoints.topicsBySubject(subjectId));
+    setTopics(prev => ({ ...prev, [subjectId]: res.data }));
+};
     return (
         <>
             <Navbar expand="lg" className="bg-body-tertiary">
@@ -28,20 +36,20 @@ const Header = () => {
                             style={{ maxHeight: '100px' }}
                             navbarScroll
                         >
-                            <Nav.Link href="#action1">Home</Nav.Link>
+                            <Link className="nav-link" to="/">Home</Link>
                             <Nav.Link href="#action2">Link</Nav.Link>
                             <NavDropdown title="Tài liệu" id="navbarScrollingDropdown">
                                 {subjects.map(s => <NavDropdown.Item key={s.id} href="#action3">{s.name}</NavDropdown.Item>)}
                             </NavDropdown>
-                            <Nav.Link href="#" disabled>
-                                Link
+                            <Nav.Link as={Link} to="/exams">
+                                Thi thử & ôn tập
                             </Nav.Link>
-                            {user===null?<>
+                            {user === null?<>
                             <Link className="nav-link text-success" to="/register">Đăng ký</Link>
                             <Link className="nav-link text-danger" to="/login">Đăng nhập</Link>
                         </>:<>
                             <Link className="nav-link text-success" to="/">Chào {user.username}</Link>
-                            <Button variant="danger">Đăng xuất</Button>
+                            <Button variant="danger" onClick={() => dispatch({"type": "logout"})}>Đăng xuất</Button>
                         </>}
                 
                         </Nav>

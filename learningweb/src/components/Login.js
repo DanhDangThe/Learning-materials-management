@@ -7,6 +7,8 @@ import { Alert, Button, Form } from 'react-bootstrap';
 import MySpinner from '../layout/MySpinner';
 
 const Login = () => {
+
+    const [,dispatch] = useContext(MyUserContext);
     const info = [{
         title: "Tên đăng nhập",
         field: "username",
@@ -17,15 +19,12 @@ const Login = () => {
         type: "password"
     }];
 
-    // Khởi tạo giá trị mặc định cho user
     const [user, setUser] = useState({ username: '', password: '' });
     const [loading, setLoading] = useState(false);
     const [err, setErr] = useState();
     const nav = useNavigate();
-    const [,dispatch] = useContext(MyUserContext);
     const [q] = useSearchParams();
 
-    // Sửa validate để kiểm tra cả undefined và rỗng
     const validate = () => {
         if (!user.username || !user.password) {
             setErr("Vui lòng nhập username và password!");
@@ -33,8 +32,6 @@ const Login = () => {
         }
         return true;
     }
-
-    // Bổ sung bắt lỗi và trạng thái loading
     const login = async (e) => {
         e.preventDefault();
         setErr(null);

@@ -7,12 +7,37 @@ import { Container } from "react-bootstrap";
 import Register from "./components/Register";
 import Login from "./components/Login";
 import { MyUserContext } from "./configs/MyContexts";
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import MyUserReducer from "./reducers/MyUserReducer.js";
+import Exams from "./components/Exams.js";
+import ExamsDetail from "./components/ExamDetail.js";
+import DetailMaterials from "./components/DetailMaterials.js";
+import { authApis, endpoints } from "./configs/Apis.js";
+import cookie from 'react-cookies'
 
 
 const App = () => {
  const [user, dispatch] = useReducer(MyUserReducer, null);
+
+ useEffect(() => {
+    const loadUser = async () => {
+      const token = cookie.load("token");
+      if (token) {
+        try {
+          let res = await authApis().get(endpoints["profile"]);
+          dispatch({
+            type: "login",
+            payload: res.data,
+          });
+        } catch (err) {
+          console.error("Không load được user:", err);
+          cookie.remove("token");
+        }
+      }
+    };
+
+    loadUser();
+  }, []);
 
   return (
     <MyUserContext.Provider value={[user, dispatch]}>
@@ -24,6 +49,9 @@ const App = () => {
             <Route path="/" element={<Home />} />
             <Route path="/register" element={<Register />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/exams" element={<Exams />} />
+            <Route path="exams/:examId" element={<ExamsDetail />} />
+            <Route path="materials/:id" element={<DetailMaterials />} />
           </Routes>
         </Container>
 
