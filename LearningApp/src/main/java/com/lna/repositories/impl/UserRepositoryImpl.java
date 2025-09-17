@@ -29,13 +29,22 @@ public class UserRepositoryImpl implements UserRepository {
     @Autowired
     private BCryptPasswordEncoder passwordEncoder;
 
-    @Override
-    public User getUserByUsername(String username) {
-        Session s = this.factory.getObject().getCurrentSession();
-        Query q = s.createNamedQuery("User.findByUsername", User.class);
-        q.setParameter("username", username);
+  @Override
+public User getUserByUsername(String username) {
+    Session s = this.factory.getObject().getCurrentSession();
+    Query q = s.createNamedQuery("User.findByUsername", User.class);
+    q.setParameter("username", username);
 
+    try {
         return (User) q.getSingleResult();
+    } catch (jakarta.persistence.NoResultException ex) {
+        return null;
+    }
+}
+
+    @Override
+    public User getUserById(Integer id) {
+        return factory.getObject().getCurrentSession().get(User.class, id);
     }
 
     @Override

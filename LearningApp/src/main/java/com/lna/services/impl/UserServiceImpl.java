@@ -91,4 +91,9 @@ public class UserServiceImpl implements UserService {
     public List<User> getUsersByRole(String role) {
         return userRepo.getUsersByRole(role);
     }
+    
+     @Override
+    public User getUserById(Integer id) {
+        return userRepo.getUserById(id);
+    }
 }

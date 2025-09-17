@@ -1,3 +1,5 @@
+CREATE DATABASE  IF NOT EXISTS `hoclieudb` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `hoclieudb`;
 -- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
 --
 -- Host: localhost    Database: hoclieudb
@@ -34,8 +36,18 @@ CREATE TABLE `user` (
   PRIMARY KEY (`id`),
   UNIQUE KEY `username` (`username`),
   UNIQUE KEY `email` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=7 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `user`
+--
+
+LOCK TABLES `user` WRITE;
+/*!40000 ALTER TABLE `user` DISABLE KEYS */;
+INSERT INTO `user` VALUES (1,'admin1','Nguyễn Văn A','admin1@example.com','$2a$10$5X9k5N1sTc1/CjVH5XJoje3QMYijH3ETpgkox00R0MdPaJPPrf7wO','2025-09-09 19:19:04','ROLE_ADMIN',NULL),(2,'lect1','Trần Thị B','lecturer1@example.com','123456','2025-09-09 19:19:04','ROLE_USER',NULL),(3,'lect2','Lê Văn C','lecturer2@example.com','123456','2025-09-09 19:19:04','ROLE_USER',NULL),(4,'lect3','Phạm Thị D','lecturer3@example.com','123456','2025-09-09 19:19:04','ROLE_USER',NULL),(5,'a','a','danhvisk2004@gmail.com','$2a$10$W1aYpieIVAS.HUyyGrQNW.xynq8.Io2br5zXDeGpVgte0MganG35.',NULL,'ROLE_USER','https://res.cloudinary.com/dqtk7akkz/image/upload/v1757953807/ugfqxqseqgmhbiq1db1t.png'),(6,'b','b','aiconcha123@gmail.com','$2a$10$QFUpMkoDdyzKAq8XYPFInu3p3I9QkzordF.JFdZRMFVu7pqCDjHi.',NULL,'ROLE_USER','https://res.cloudinary.com/dqtk7akkz/image/upload/v1758100722/lgfayilpv4vie9unuvm4.png');
+/*!40000 ALTER TABLE `user` ENABLE KEYS */;
+UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -46,4 +58,4 @@ CREATE TABLE `user` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-09-16 23:25:44
+-- Dump completed on 2025-09-18  0:28:38

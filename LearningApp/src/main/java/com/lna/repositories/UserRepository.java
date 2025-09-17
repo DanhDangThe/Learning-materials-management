@@ -16,4 +16,5 @@ public interface UserRepository {
     User addUser(User u);
     boolean authenticate(String username, String password);
     List<User> getUsersByRole(String role);
+     User getUserById(Integer id);
 }

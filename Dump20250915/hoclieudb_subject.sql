@@ -1,3 +1,5 @@
+CREATE DATABASE  IF NOT EXISTS `hoclieudb` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `hoclieudb`;
 -- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
 --
 -- Host: localhost    Database: hoclieudb
@@ -29,6 +31,16 @@ CREATE TABLE `subject` (
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `subject`
+--
+
+LOCK TABLES `subject` WRITE;
+/*!40000 ALTER TABLE `subject` DISABLE KEYS */;
+INSERT INTO `subject` VALUES (1,'Toán học','Các môn liên quan đến toán học cơ bản và nâng cao'),(2,'Vật lý','Các môn liên quan đến vật lý cơ bản, cơ học, điện từ'),(3,'Công nghệ thông tin','Lập trình, cơ sở dữ liệu, mạng máy tính'),(4,'Ngôn ngữ Anh','Tiếng Anh cơ bản và chuyên ngành'),(5,'Kinh tế học','Nguyên lý kinh tế, vi mô, vĩ mô và tài chính');
+/*!40000 ALTER TABLE `subject` ENABLE KEYS */;
+UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -39,4 +51,4 @@ CREATE TABLE `subject` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-09-16 23:25:44
+-- Dump completed on 2025-09-18  0:28:38

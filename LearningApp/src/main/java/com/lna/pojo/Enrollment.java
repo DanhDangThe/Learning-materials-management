@@ -4,7 +4,9 @@
  */
 package com.lna.pojo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Basic;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -14,11 +16,15 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.Temporal;
 import jakarta.persistence.TemporalType;
+import jakarta.validation.constraints.Size;
 import jakarta.xml.bind.annotation.XmlRootElement;
+import jakarta.xml.bind.annotation.XmlTransient;
 import java.io.Serializable;
+import java.util.Collection;
 import java.util.Date;
 
 /**
@@ -31,6 +37,7 @@ import java.util.Date;
 @NamedQueries({
     @NamedQuery(name = "Enrollment.findAll", query = "SELECT e FROM Enrollment e"),
     @NamedQuery(name = "Enrollment.findById", query = "SELECT e FROM Enrollment e WHERE e.id = :id"),
+    @NamedQuery(name = "Enrollment.findByStatus", query = "SELECT e FROM Enrollment e WHERE e.status = :status"),
     @NamedQuery(name = "Enrollment.findByEnrolledAt", query = "SELECT e FROM Enrollment e WHERE e.enrolledAt = :enrolledAt")})
 public class Enrollment implements Serializable {
 
@@ -40,9 +47,15 @@ public class Enrollment implements Serializable {
     @Basic(optional = false)
     @Column(name = "id")
     private Integer id;
+    @Size(max = 9)
+    @Column(name = "status")
+    private String status;
     @Column(name = "enrolled_at")
     @Temporal(TemporalType.TIMESTAMP)
     private Date enrolledAt;
+    @JsonIgnore
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "enrollmentId")
+    private Collection<Payment> paymentCollection;
     @JoinColumn(name = "classroom_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private Classroom classroomId;
@@ -65,12 +78,29 @@ public class Enrollment implements Serializable {
         this.id = id;
     }
 
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
     public Date getEnrolledAt() {
         return enrolledAt;
     }
 
     public void setEnrolledAt(Date enrolledAt) {
         this.enrolledAt = enrolledAt;
+    }
+    @JsonIgnore
+    @XmlTransient
+    public Collection<Payment> getPaymentCollection() {
+        return paymentCollection;
+    }
+    @JsonIgnore
+    public void setPaymentCollection(Collection<Payment> paymentCollection) {
+        this.paymentCollection = paymentCollection;
     }
 
     public Classroom getClassroomId() {

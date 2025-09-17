@@ -11,5 +11,6 @@
     <class>com.lna.pojo.MaterialFeedback</class>
     <class>com.lna.pojo.ChatMessage</class>
     <class>com.lna.pojo.Enrollment</class>
+    <class>com.lna.pojo.Payment</class>
   </persistence-unit>
 </persistence>

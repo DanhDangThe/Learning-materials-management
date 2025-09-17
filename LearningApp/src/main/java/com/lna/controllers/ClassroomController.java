@@ -8,6 +8,7 @@ import com.lna.pojo.Classroom;
 import com.lna.pojo.User;
 import com.lna.services.ClassroomService;
 import com.lna.services.UserService;
+import java.math.BigDecimal;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -21,6 +22,7 @@ public class ClassroomController {
 
     @Autowired
     private ClassroomService classroomService;
+
     @Autowired
     private UserService userService;
 
@@ -38,6 +40,10 @@ public class ClassroomController {
     // Thêm lớp mới
     @PostMapping("/add")
     public String addClassroom(@ModelAttribute("newClassroom") Classroom classroom) {
+        // đảm bảo giá tiền >= 0
+        if (classroom.getPrice() == null) {
+            classroom.setPrice(BigDecimal.ZERO);
+        }
         classroomService.addClassroom(classroom);
         return "redirect:/admin/classroom";
     }

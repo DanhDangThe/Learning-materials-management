@@ -20,6 +20,7 @@
             <th>Giờ kết thúc</th>
             <th>Ngày tạo</th>
             <th>Giáo viên</th>
+            <th>Giá (VNĐ)</th> <!-- thêm cột giá -->
             <th>Hành động</th>
         </tr>
         </thead>
@@ -32,6 +33,7 @@
             <td th:text="${#temporals.format(c.endTime, 'HH:mm')}"></td>
             <td th:text="${#temporals.format(c.createdAt, 'dd/MM/yyyy HH:mm')}"></td>
             <td th:text="${c.teacherId.name}"></td>
+            <td th:text="${#numbers.formatDecimal(c.price, 0, 'POINT', 0, 'COMMA')}"></td> <!-- hiển thị giá -->
             <td>
                 <a th:href="@{'/admin/classroom/delete/' + ${c.id}}"
                    class="btn btn-sm btn-danger"
@@ -66,6 +68,10 @@
         <div class="col-md-2">
             <label class="form-label">Giờ kết thúc</label>
             <input type="time" th:field="*{endTime}" class="form-control" required/>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Giá (VNĐ)</label>
+            <input type="number" th:field="*{price}" class="form-control" required min="0"/>
         </div>
         <div class="col-12">
             <button type="submit" class="btn btn-success">Thêm lớp</button>

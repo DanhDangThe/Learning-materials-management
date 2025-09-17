@@ -1,3 +1,5 @@
+CREATE DATABASE  IF NOT EXISTS `hoclieudb` /*!40100 DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_520_ci */ /*!80016 DEFAULT ENCRYPTION='N' */;
+USE `hoclieudb`;
 -- MySQL dump 10.13  Distrib 8.0.40, for Win64 (x86_64)
 --
 -- Host: localhost    Database: hoclieudb
@@ -26,14 +28,25 @@ CREATE TABLE `enrollment` (
   `id` int NOT NULL AUTO_INCREMENT,
   `classroom_id` int NOT NULL,
   `student_id` int NOT NULL,
+  `status` enum('PENDING','PAID','CANCELLED') COLLATE utf8mb4_unicode_520_ci DEFAULT 'PENDING',
   `enrolled_at` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `classroom_id` (`classroom_id`),
   KEY `student_id` (`student_id`),
   CONSTRAINT `enrollment_ibfk_1` FOREIGN KEY (`classroom_id`) REFERENCES `classroom` (`id`),
   CONSTRAINT `enrollment_ibfk_2` FOREIGN KEY (`student_id`) REFERENCES `user` (`id`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=28 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_520_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `enrollment`
+--
+
+LOCK TABLES `enrollment` WRITE;
+/*!40000 ALTER TABLE `enrollment` DISABLE KEYS */;
+INSERT INTO `enrollment` VALUES (1,2,5,'PENDING',NULL),(2,3,5,'PENDING',NULL),(3,4,5,'PENDING',NULL),(4,5,5,'PENDING','2025-09-17 21:20:30'),(5,6,5,'PENDING','2025-09-17 21:30:10'),(6,7,5,'PENDING','2025-09-17 21:38:00'),(7,8,5,'PENDING','2025-09-17 21:48:14'),(8,9,5,'PENDING','2025-09-17 22:03:28'),(9,10,5,'PENDING','2025-09-17 22:12:37'),(10,11,5,'PENDING','2025-09-17 22:24:33'),(11,12,5,'PENDING','2025-09-17 22:32:48'),(12,13,5,'PENDING','2025-09-17 22:36:49'),(13,14,5,'PENDING','2025-09-17 22:46:03'),(14,15,5,'PENDING','2025-09-17 22:49:14'),(15,16,5,'PENDING','2025-09-17 22:52:29'),(16,17,5,'PENDING','2025-09-17 22:53:36'),(17,18,5,'PENDING','2025-09-17 23:06:29'),(18,19,5,'PENDING','2025-09-17 23:16:15'),(19,20,5,'PENDING','2025-09-17 23:19:07'),(20,21,5,'PENDING','2025-09-17 23:23:41'),(21,22,5,'PENDING','2025-09-17 23:27:03'),(22,23,5,'PENDING','2025-09-17 23:34:31'),(23,24,5,'PENDING','2025-09-17 23:38:13'),(24,25,5,'PENDING','2025-09-18 00:04:08'),(25,26,5,'PENDING','2025-09-18 00:09:39'),(26,27,5,'PENDING','2025-09-18 00:19:46'),(27,28,5,'PENDING','2025-09-18 00:24:15');
+/*!40000 ALTER TABLE `enrollment` ENABLE KEYS */;
+UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
 
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
@@ -44,4 +57,4 @@ CREATE TABLE `enrollment` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2025-09-16 23:25:44
+-- Dump completed on 2025-09-18  0:28:39

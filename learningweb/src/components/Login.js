@@ -1,94 +1,84 @@
-import { useContext, useState } from 'react';
-import cookie from 'react-cookies'
-import { useNavigate, useSearchParams } from 'react-router-dom';
-import { MyUserContext } from '../configs/MyContexts';
-import Apis, { authApis, endpoints } from '../configs/Apis';
-import { Alert, Button, Form } from 'react-bootstrap';
-import MySpinner from '../layout/MySpinner';
+import { useContext, useState } from "react";
+import cookie from "react-cookies";
+import { useNavigate, useSearchParams } from "react-router-dom";
+import { MyUserContext } from "../configs/MyContexts";
+import Apis, { authApis, endpoints } from "../configs/Apis";
+import { Alert, Button, Form } from "react-bootstrap";
+import MySpinner from "../layout/MySpinner";
 
 const Login = () => {
-    const info = [{
-        title: "Tên đăng nhập",
-        field: "username",
-        type: "text"
-    }, {
-        title: "Mật khẩu",
-        field: "password",
-        type: "password"
-    }];
-
-    // Khởi tạo giá trị mặc định cho user
-    const [user, setUser] = useState({ username: '', password: '' });
+    const [user, setUser] = useState({ username: "", password: "" });
     const [loading, setLoading] = useState(false);
     const [err, setErr] = useState();
     const nav = useNavigate();
-    const [,dispatch] = useContext(MyUserContext);
+    const [, dispatch] = useContext(MyUserContext);
     const [q] = useSearchParams();
 
-    // Sửa validate để kiểm tra cả undefined và rỗng
     const validate = () => {
         if (!user.username || !user.password) {
             setErr("Vui lòng nhập username và password!");
             return false;
         }
         return true;
-    }
+    };
 
-    // Bổ sung bắt lỗi và trạng thái loading
     const login = async (e) => {
         e.preventDefault();
         setErr(null);
         setLoading(true);
-        if (validate()) {
-            try {
-                let res = await Apis.post(endpoints['login'], { ...user });
-                cookie.save('token', res.data.token);
+        if (!validate()) {
+            setLoading(false);
+            return;
+        }
 
-                const u = await authApis().get(endpoints['profile']);
-                dispatch({
-                    "type": "login",
-                    "payload": u.data
-                });
+        try {
+            // Login nhận token
+            const res = await Apis.post(endpoints.login, { ...user });
+            cookie.save("token", res.data.token, { path: "/" }); // lưu cookie
 
-                let next = q.get('next')
-                nav(next === null ? "/" : next);
-            } catch (error) {
-                setErr(error.response?.data || "Đăng nhập thất bại!");
-            } finally {
-                setLoading(false);
-            }
-        } else {
+            // Lấy profile bằng authApis
+            const u = await authApis().get(endpoints.profile);
+            dispatch({ type: "login", payload: u.data });
+
+            const next = q.get("next");
+            nav(next || "/");
+        } catch (error) {
+            setErr(error.response?.data || "Đăng nhập thất bại!");
+        } finally {
             setLoading(false);
         }
-    }
+    };
 
     return (
         <>
             <h1 className="text-center text-success mt-1">ĐĂNG NHẬP</h1>
-
-            {err && <Alert variant="danger" className="mt-2">{err}</Alert>}
+            {err && <Alert variant="danger">{err}</Alert>}
 
             <Form onSubmit={login}>
-                {info.map(i => (
-                    <Form.Group key={i.field} className="mb-3" controlId={i.field}>
-                        <Form.Label>{i.title}</Form.Label>
-                        <Form.Control
-                            value={user[i.field]}
-                            onChange={e => setUser({ ...user, [i.field]: e.target.value })}
-                            type={i.type}
-                            placeholder={i.title}
-                            required
-                        />
-                    </Form.Group>
-                ))}
+                <Form.Group className="mb-3">
+                    <Form.Label>Tên đăng nhập</Form.Label>
+                    <Form.Control
+                        type="text"
+                        value={user.username}
+                        onChange={(e) => setUser({ ...user, username: e.target.value })}
+                        required
+                    />
+                </Form.Group>
 
-                {loading ? <MySpinner /> :
-                    <Form.Group className="mb-3" controlId="exampleForm.ControlInput1">
-                        <Button variant="success" type="submit">Đăng nhập</Button>
-                    </Form.Group>
-                }
+                <Form.Group className="mb-3">
+                    <Form.Label>Mật khẩu</Form.Label>
+                    <Form.Control
+                        type="password"
+                        value={user.password}
+                        onChange={(e) => setUser({ ...user, password: e.target.value })}
+                        required
+                    />
+                </Form.Group>
+
+                {loading ? <MySpinner /> : <Button type="submit">Đăng nhập</Button>}
             </Form>
         </>
     );
-}
+};
+
 export default Login;
