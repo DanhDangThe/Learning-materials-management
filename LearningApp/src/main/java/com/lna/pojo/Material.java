@@ -62,7 +62,7 @@ public class Material implements Serializable {
     @Basic(optional = false)
     @Column(name = "type")
     private String type="reference";
-    @Basic(optional = false)
+    @Basic(optional = true)
     @Column(name = "file_url")
     private String fileUrl;
     @Lob
@@ -88,14 +88,7 @@ public class Material implements Serializable {
     @JoinColumn(name = "uploader_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private User uploaderId;
-    @PrePersist
-public void setDefaultUploader() {
-    if (this.uploaderId == null) {
-        User defaultUser = new User();
-        defaultUser.setId(1);
-        this.uploaderId = defaultUser;
-    }
-}
+
     
     @Transient
     private MultipartFile file;

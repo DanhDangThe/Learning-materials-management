@@ -7,6 +7,7 @@ package com.lna.repositories.impl;
 import com.lna.pojo.ExamAttempt;
 import com.lna.repositories.ExamAttemptRepository;
 import com.lna.repositories.UserRepository;
+import java.util.List;
 import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.orm.hibernate5.LocalSessionFactoryBean;
@@ -38,6 +39,14 @@ public class ExamAttemptRepositoryImpl implements ExamAttemptRepository {
 
         e.setUserId(this.userRepo.getUserByUsername(SecurityContextHolder.getContext().getAuthentication().getName()));
         s.persist(e);
+    }
+    
+    @Override
+     public List<ExamAttempt> getExamAttemptsByUserId(int userId) {
+        Session s = this.factory.getObject().getCurrentSession();
+        return s.createQuery("FROM ExamAttempt e WHERE e.userId.id = :uid", ExamAttempt.class)
+                .setParameter("uid", userId)
+                .getResultList();
     }
 
 }

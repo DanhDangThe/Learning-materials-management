@@ -4,6 +4,7 @@
  */
 package com.lna.pojo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Basic;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -43,6 +44,7 @@ public class LearningLevel implements Serializable {
     @Column(name = "description")
     private String description;
     @OneToMany(mappedBy = "levelId")
+    @JsonIgnore
     private Set<Material> materialSet;
 
     public LearningLevel() {

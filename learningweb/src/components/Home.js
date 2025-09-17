@@ -2,19 +2,26 @@ import { useEffect, useState } from "react";
 import { Button, Card, Col, Form, Row } from "react-bootstrap";
 import MySpinner from "../layout/MySpinner";
 import Apis, { endpoints } from "../configs/Apis";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 const Home = () => {
     const [materials, setMaterials] = useState([]);
     const [loading, setLoading] = useState(false);
     const [page, setPage] = useState(1);
     const [q, setQ] = useState();
+    const [params] = useSearchParams();
 
     const loadMaterials = async () => {
         let url = `${endpoints['materials']}?page=${page}`;
 
         if (q)
             url = `${url}&kw=${q}`;
+
+        let topId = params.get("topId");
+        if (topId)
+            url = `${url}&topicId=${topId}`;
+
+
         try {
             setLoading(true);
             let res = await Apis.get(url);
@@ -40,11 +47,11 @@ const Home = () => {
                 loadMaterials();
         }, 500);
         return () => clearTimeout(timer);
-    }, [page, q]);
+    }, [page, q, params]);
 
     useEffect(() => {
         setPage(1);
-    }, [q]);
+    }, [q, params]);
 
     const loadMore = () => {
         setPage(page + 1);

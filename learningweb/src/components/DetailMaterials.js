@@ -5,7 +5,7 @@ import { Card, Button } from "react-bootstrap";
 import MySpinner from "../layout/MySpinner";
 
 const DetailMaterials = () => {
-    const { id } = useParams(); // Lấy id từ URL
+    const { id } = useParams(); 
     const [material, setMaterial] = useState(null);
     const [loading, setLoading] = useState(false);
 

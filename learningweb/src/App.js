@@ -14,6 +14,9 @@ import ExamsDetail from "./components/ExamDetail.js";
 import DetailMaterials from "./components/DetailMaterials.js";
 import { authApis, endpoints } from "./configs/Apis.js";
 import cookie from 'react-cookies'
+import ManagerMaterials from "./components/ManagerMaterials.js";
+import AddAndUpdateMaterial from "./components/AddAndUpdateMaterial.js";
+import Resuilts from "./components/Resuilts.js";
 
 
 const App = () => {
@@ -52,6 +55,10 @@ const App = () => {
             <Route path="/exams" element={<Exams />} />
             <Route path="exams/:examId" element={<ExamsDetail />} />
             <Route path="materials/:id" element={<DetailMaterials />} />
+            <Route path="managerMaterials" element={<ManagerMaterials />} />
+            <Route path="addAndUpdateMaterial" element={<AddAndUpdateMaterial />} />
+            <Route path="resuilts" element={<Resuilts />} />
+            
           </Routes>
         </Container>
 

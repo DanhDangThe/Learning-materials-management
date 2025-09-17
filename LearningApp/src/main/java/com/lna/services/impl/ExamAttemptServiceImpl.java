@@ -7,6 +7,7 @@ package com.lna.services.impl;
 import com.lna.pojo.ExamAttempt;
 import com.lna.repositories.ExamAttemptRepository;
 import com.lna.services.ExamAttemptService;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -27,4 +28,11 @@ public class ExamAttemptServiceImpl implements ExamAttemptService {
     public void addExamAttempt(ExamAttempt examAttempt) {
         this.examAttemptRepo.add(examAttempt);
     }
+
+    @Override
+    public List<ExamAttempt> getExamAttemptsByUserId(int userId) {
+        return this.examAttemptRepo.getExamAttemptsByUserId(userId);
+        }
+    
+    
 }

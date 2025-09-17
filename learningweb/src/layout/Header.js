@@ -1,71 +1,92 @@
 import { useContext, useEffect, useState } from "react";
-import { Button, Container, Form, Nav, Navbar, NavDropdown } from "react-bootstrap";
-import Apis, { endpoints } from "../configs/Apis";
+import { Button, Container, Nav, Navbar, NavDropdown, Spinner } from "react-bootstrap";
 import { Link } from "react-router-dom";
+import Apis, { endpoints } from "../configs/Apis";
 import { MyUserContext } from "../configs/MyContexts";
 
 const Header = () => {
-    const [subjects, setSubjects] = useState([]);
-    const [topics, setTopics] = useState([]);
-    const [user, dispatch] = useContext(MyUserContext);
+  const [subjects, setSubjects] = useState([]);
+  const [topics, setTopics] = useState({});
+  const [loadingSubjects, setLoadingSubjects] = useState(true);
+  const [user, dispatch] = useContext(MyUserContext);
 
+  useEffect(() => {
     const loadSubjects = async () => {
-        let res = await Apis.get(endpoints['subjects']);
+      try {
+        const res = await Apis.get(endpoints['subjects']);
         setSubjects(res.data);
+      } catch (err) {
+        console.error("Lỗi khi load subjects:", err);
+      } finally {
+        setLoadingSubjects(false);
+      }
+    };
+    loadSubjects();
+  }, []);
 
-    }
-    useEffect(() => {
-        loadSubjects();
-    }, []);
-
-    const loadTopics = async (subjectId) => {
+  const loadTopics = async (subjectId) => {
     if (topics[subjectId]) return;
+    try {
+      const res = await Apis.get(endpoints.topicsBySubject(subjectId));
+      setTopics(prev => ({ ...prev, [subjectId]: res.data }));
+    } catch (err) {
+      console.error("Lỗi khi load topics:", err);
+    }
+  };
 
-    let res = await Apis.get(endpoints.topicsBySubject(subjectId));
-    setTopics(prev => ({ ...prev, [subjectId]: res.data }));
+  return (
+    <Navbar expand="lg" className="bg-body-tertiary mb-3">
+      <Container fluid>
+        <Navbar.Brand as={Link} to="/">LearningApp</Navbar.Brand>
+        <Navbar.Toggle aria-controls="navbarScroll" />
+        <Navbar.Collapse id="navbarScroll">
+          <Nav className="me-auto my-2 my-lg-0" navbarScroll>
+            <Nav.Link as={Link} to="/">Trang chủ</Nav.Link>
+
+            <NavDropdown title="Tài liệu" id="navbarDropdownMaterials">
+  {loadingSubjects ? (
+    <div className="text-center p-2">
+      <Spinner animation="border" size="sm" />
+    </div>
+  ) : (
+    subjects.map(subject => (
+      <NavDropdown key={subject.id} title={subject.name} id={`subject-${subject.id}`} drop="end"            
+        onMouseEnter={() => loadTopics(subject.id)}
+      >
+        {(topics[subject.id] || []).map(topic => (
+          <NavDropdown.Item key={topic.id} as={Link}to={`/?topId=${topic.id}`}>
+            {topic.name}
+          </NavDropdown.Item>
+        ))}
+      </NavDropdown>
+    ))
+  )}
+</NavDropdown>
+
+            <Nav.Link as={Link} to="/exams">Thi thử & ôn tập</Nav.Link>
+            {user && <Nav.Link as={Link} to="/managerMaterials">Quản lý tài liệu</Nav.Link>}
+            {user && <Nav.Link as={Link} to="/results">Lịch sử học tập</Nav.Link>}
+          </Nav>
+
+          <Nav className="ms-auto">
+            {user ? (
+              <>
+                <Nav.Link disabled>Chào {user.username}</Nav.Link>
+                <Button variant="outline-danger" size="sm" onClick={() => dispatch({ type: "logout" })}>
+                  Đăng xuất
+                </Button>
+              </>
+            ) : (
+              <>
+                <Nav.Link as={Link} to="/register" className="text-success">Đăng ký</Nav.Link>
+                <Nav.Link as={Link} to="/login" className="text-danger">Đăng nhập</Nav.Link>
+              </>
+            )}
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
+  );
 };
-    return (
-        <>
-            <Navbar expand="lg" className="bg-body-tertiary">
-                <Container fluid>
-                    <Navbar.Brand href="#">Navbar scroll</Navbar.Brand>
-                    <Navbar.Toggle aria-controls="navbarScroll" />
-                    <Navbar.Collapse id="navbarScroll">
-                        <Nav
-                            className="me-auto my-2 my-lg-0"
-                            style={{ maxHeight: '100px' }}
-                            navbarScroll
-                        >
-                            <Link className="nav-link" to="/">Home</Link>
-                            <Nav.Link href="#action2">Link</Nav.Link>
-                            <NavDropdown title="Tài liệu" id="navbarScrollingDropdown">
-                                {subjects.map(s => <NavDropdown.Item key={s.id} href="#action3">{s.name}</NavDropdown.Item>)}
-                            </NavDropdown>
-                            <Nav.Link as={Link} to="/exams">
-                                Thi thử & ôn tập
-                            </Nav.Link>
-                            {user === null?<>
-                            <Link className="nav-link text-success" to="/register">Đăng ký</Link>
-                            <Link className="nav-link text-danger" to="/login">Đăng nhập</Link>
-                        </>:<>
-                            <Link className="nav-link text-success" to="/">Chào {user.username}</Link>
-                            <Button variant="danger" onClick={() => dispatch({"type": "logout"})}>Đăng xuất</Button>
-                        </>}
-                
-                        </Nav>
-                        <Form className="d-flex">
-                            <Form.Control
-                                type="search"
-                                placeholder="Search"
-                                className="me-2"
-                                aria-label="Search"
-                            />
-                            <Button variant="outline-success">Search</Button>
-                        </Form>
-                    </Navbar.Collapse>
-                </Container>
-            </Navbar>
-        </>
-    );
-}
+
 export default Header;

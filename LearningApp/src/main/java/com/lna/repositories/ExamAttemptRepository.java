@@ -5,6 +5,7 @@
 package com.lna.repositories;
 
 import com.lna.pojo.ExamAttempt;
+import java.util.List;
 
 /**
  *
@@ -13,4 +14,5 @@ import com.lna.pojo.ExamAttempt;
 
 public interface ExamAttemptRepository {
     void add(ExamAttempt examAttempt);
+    List<ExamAttempt> getExamAttemptsByUserId(int userId);
 }

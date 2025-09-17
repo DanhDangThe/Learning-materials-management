@@ -39,4 +39,6 @@ public class QuestionRepositoryImpl implements QuestionRepository{
         q.setParameter("examId", examId);
         return q.getResultList();
     }
+    
+    
 }
