@@ -89,7 +89,7 @@ const App = () => {
             <Route path="materials/:id" element={<DetailMaterials />} />
             <Route path="managerMaterials" element={<ManagerMaterials />} />
             <Route path="addAndUpdateMaterial" element={<AddAndUpdateMaterial />} />
-            <Route path="resuilts" element={<Resuilts />} />
+            <Route path="results" element={<Resuilts />} />
             <Route path="/materials/edit/:id" element={<AddAndUpdateMaterial />} />
           </Routes>
         </Container>

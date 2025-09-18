@@ -10,13 +10,12 @@ export const endpoints = {
     topicsBySubject: (subjectId) => `/topics/${subjectId}`,
     levels: "/levels",
     materials: "/materials",
-    secureMaterials: "/secure/materials",
+    secureMaterials: "/secure/material",
     register: "/users",
     login: "/login",
     profile: "/secure/profile",
     classrooms: "/classrooms",
-    addUserToClass: (classroomId, studentId) =>
-        `/classrooms/${classroomId}/add-user?studentId=${studentId}`,
+    addUserToClass: (classroomId, studentId) => `/classrooms/${classroomId}/add-user?studentId=${studentId}`,
     userClasses: (userId) => `/classrooms/user/${userId}`,
     classMessages: (classroomId) => `/classrooms/${classroomId}/messages`,
     sendMessage: (classroomId) => `/classrooms/${classroomId}/send`,
@@ -36,7 +35,7 @@ export default axios.create({
 // Axios cho các request cần token
 export const authApis = () => {
     const token = cookie.load("token");
-    console.log("Loaded token:", token); 
+    console.log("Loaded token:", token);
     let headers = {};
     if (token) {
         headers["Authorization"] = `Bearer ${token}`;

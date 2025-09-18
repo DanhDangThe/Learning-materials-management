@@ -23,13 +23,19 @@ public class JwtFilter implements Filter {
         String ctx = httpRequest.getContextPath();
 
         // Các API public (không cần JWT)
-        boolean isPublic =
-            uri.startsWith(ctx + "/api/login") ||
-            uri.startsWith(ctx + "/api/users") ||
-            (uri.startsWith(ctx + "/api/classrooms") && httpRequest.getMethod().equals("GET")) ||
-            (uri.startsWith(ctx + "/api/materials") && httpRequest.getMethod().equals("GET")) ||
-            (uri.startsWith(ctx + "/api/exams") && httpRequest.getMethod().equals("GET")) ||
-            uri.startsWith(ctx + "/api/enrollment-payment/vnpay-return");
+     boolean isPublic =
+     uri.startsWith(ctx + "/api/login") ||
+     uri.startsWith(ctx + "/api/users") ||
+    (uri.startsWith(ctx + "/api/classrooms") && httpRequest.getMethod().equals("GET")) ||
+    (uri.startsWith(ctx + "/api/materials") && httpRequest.getMethod().equals("GET")) ||
+    (uri.startsWith(ctx + "/api/exams") && httpRequest.getMethod().equals("GET")) ||
+    (uri.startsWith(ctx + "/api/subjects") && httpRequest.getMethod().equals("GET")) ||   // 👈 thêm
+    (uri.startsWith(ctx + "/api/topics") && httpRequest.getMethod().equals("GET")) || 
+    (uri.startsWith(ctx + "/api/questions") && httpRequest.getMethod().equals("GET")) || // 👈 thêm dòng này
+    (uri.startsWith(ctx + "/api/answers") && httpRequest.getMethod().equals("GET")) ||   // 👈 thêm dòng này
+    (uri.startsWith(ctx + "/api/levels") && httpRequest.getMethod().equals("GET")) ||
+     uri.startsWith(ctx + "/api/enrollment-payment/vnpay-return");
+
 
         // Nếu là API public, cho qua
         if (isPublic) {

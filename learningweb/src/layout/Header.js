@@ -27,14 +27,16 @@ const Header = () => {
   }, []);
 
   const loadTopics = async (subjectId) => {
-    if (topics[subjectId]) return; // đã load rồi
-    try {
-      const res = await Apis.get(endpoints.topicsBySubject(subjectId));
-      setTopics(prev => ({ ...prev, [subjectId]: res.data }));
-    } catch (err) {
-      console.error("Error loading topics:", err);
-    }
-  };
+  if (topics[subjectId]) return;
+  try {
+    const api = authApis();   // 👈 dùng authApis thay vì Apis
+    const res = await api.get(endpoints.topicsBySubject(subjectId));
+    setTopics(prev => ({ ...prev, [subjectId]: res.data }));
+  } catch (err) {
+    console.error("Error loading topics:", err);
+  }
+};
+
 
   const logout = () => {
     dispatch({ type: "logout" });

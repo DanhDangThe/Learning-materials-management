@@ -13,7 +13,7 @@ const ExamsDetail = () => {
     const [showResult, setShowResult] = useState(false);
     const [selectedAnswers, setSelectedAnswers] = useState({});
     const [resultMsg, setResultMsg] = useState(null);
-    const [user, ]= useContext(MyUserContext);
+    const [user,] = useContext(MyUserContext);
 
     useEffect(() => {
         const loadExam = async () => {
@@ -22,15 +22,16 @@ const ExamsDetail = () => {
                 let res = await Apis.get(`${endpoints['exams']}/${examId}`);
                 setExam(res.data);
 
-                let questionRes = await Apis.get(`${endpoints['questions']}/${examId}`);
+                let questionRes = await authApis().get(`${endpoints['questions']}/${examId}`);
                 setQuestions(questionRes.data);
 
                 let ansObj = {};
                 for (let q of questionRes.data) {
-                    let ansRes = await Apis.get(`${endpoints['answers']}/${q.id}`);
+                    let ansRes = await authApis().get(`${endpoints['answers']}/${q.id}`);
                     ansObj[q.id] = ansRes.data;
                 }
                 setAnswers(ansObj);
+
             } catch (ex) {
                 console.error(ex);
             } finally {
@@ -58,23 +59,23 @@ const ExamsDetail = () => {
         setResultMsg(
             `Bạn trả lời đúng ${correctCount}/${questions.length} câu`
 
-            
+
         );
         try {
-        let payload = {
-            examName: exam.name,
-            correctCount: correctCount,
-            totalQuestions: questions.length
-        };
+            let payload = {
+                examName: exam.name,
+                correctCount: correctCount,
+                totalQuestions: questions.length
+            };
 
-        let res = await authApis().post(endpoints['examAttempts'], payload);
+            let res = await authApis().post(endpoints['examAttempts'], payload);
 
-        if (res.status === 200) {
-            console.log("Lưu kết quả bài thi thành công!");
+            if (res.status === 200) {
+                console.log("Lưu kết quả bài thi thành công!");
+            }
+        } catch (err) {
+            console.error("Lỗi khi lưu kết quả:", err);
         }
-    } catch (err) {
-        console.error("Lỗi khi lưu kết quả:", err);
-    }
     };
     return (
         <>
@@ -110,7 +111,7 @@ const ExamsDetail = () => {
                         </Card>
                     ))}
 
-                    
+
                     <div>{!showResult && (
                         <Button variant="success" onClick={handleFinish}>
                             Hoàn thành
