@@ -4,6 +4,7 @@
  */
 package com.lna.pojo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -46,6 +47,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class Material implements Serializable {
 
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "materialId")
+    @JsonIgnore
     private Collection<MaterialFeedback> materialFeedbackCollection;
 
     private static final long serialVersionUID = 1L;
@@ -60,7 +62,7 @@ public class Material implements Serializable {
     @Basic(optional = false)
     @Column(name = "type")
     private String type="reference";
-    @Basic(optional = false)
+    @Basic(optional = true)
     @Column(name = "file_url")
     private String fileUrl;
     @Lob
@@ -77,21 +79,16 @@ public class Material implements Serializable {
     private String status= "public";
     @JoinColumn(name = "level_id", referencedColumnName = "id")
     @ManyToOne
+    @JsonIgnore
     private LearningLevel levelId;
     @JoinColumn(name = "topic_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
+    @JsonIgnore
     private Topic topicId;
     @JoinColumn(name = "uploader_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
     private User uploaderId;
-    @PrePersist
-public void setDefaultUploader() {
-    if (this.uploaderId == null) {
-        User defaultUser = new User();
-        defaultUser.setId(1);
-        this.uploaderId = defaultUser;
-    }
-}
+
     
     @Transient
     private MultipartFile file;

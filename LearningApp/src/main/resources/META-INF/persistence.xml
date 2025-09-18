@@ -11,6 +11,17 @@
     <class>com.lna.pojo.MaterialFeedback</class>
     <class>com.lna.pojo.ChatMessage</class>
     <class>com.lna.pojo.Enrollment</class>
+<<<<<<< HEAD
     <class>com.lna.pojo.Payment</class>
+=======
+    <class>com.lna.pojo.Exam</class>
+    <class>com.lna.pojo.Answer</class>
+    <class>com.lna.pojo.Question</class>
+    <class>com.lna.pojo.ExamAttempt</class>
+    <class>com.lna.pojo.ExamAttempt_1</class>
+    <class>com.lna.pojo.Payment</class>
+    <class>com.lna.pojo.Enrollment_1</class>
+    <class>com.lna.pojo.Classroom_1</class>
+>>>>>>> 7d530b170dfab682ab70293ddb9bc9db9222f973
   </persistence-unit>
 </persistence>

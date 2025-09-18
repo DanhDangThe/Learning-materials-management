@@ -1,80 +1,68 @@
-<!<!doctype html>
-<style>
-    .dropdown-submenu {
-        position: relative;
-    }
-
-    .dropdown-submenu > .dropdown-menu {
-        top: 0;
-        left: 100%;
-        margin-top: -1px;
-        display: none;
-    }
-
-    .dropdown-submenu:hover > .dropdown-menu {
-        display: block;
-    }
-
-</style>
-
-<html  xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <title>Trang chu</title>
-    <th:context th:replace="base :: resoures"></th:context>    
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý tài liệu</title>
+    <th:context th:replace="base :: resoures"></th:context>  
 </head>
-
 <body>
-    <div th:replace="base :: header">
+    <div th:replace="base :: header"></div>
 
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-info text-white text-center">
+                        <h4 th:text="${material.id == null} ? 'Thêm mới tài liệu' : 'Cập nhật tài liệu'"></h4>
+                    </div>
+                    <div class="card-body">
+                        <form th:action="@{/materials}" method="post" enctype="multipart/form-data" th:object="${material}">
+                            
+                            <div class="mb-3 form-floating">
+                                <input type="text" class="form-control" id="name" placeholder="Tên tài liệu" th:field="*{name}">
+                                <label for="name">Tên tài liệu</label>
+                            </div>
+
+                            <div class="mb-3 form-floating">
+                                <textarea class="form-control" id="description" placeholder="Mô tả" style="height:120px;" th:field="*{description}"></textarea>
+                                <label for="description">Mô tả</label>
+                            </div>
+
+                            <div class="mb-3 form-floating">
+                                <select class="form-select" id="topicId" name="topicId" th:field="*{topicId.id}">
+                                    <option value="">-- Chọn topic --</option>
+                                    <option th:each="t : ${topics}" th:value="${t.id}" th:text="${t.name}"></option>
+                                </select>
+                                <label for="topicId">Topic</label>
+                            </div>
+
+                            <div class="mb-3 form-floating">
+                                <select class="form-select" id="levelId" name="levelId" th:field="*{levelId.id}">
+                                    <option value="">-- Chọn level --</option>
+                                    <option th:each="lv : ${learningLevel}" th:value="${lv.id}" th:text="${lv.name}"></option>
+                                </select>
+                                <label for="levelId">Level</label>
+                            </div>
+
+                            <div class="mb-3">
+                                <div th:if="${material.fileUrl != null}">
+                                    <span>File hiện tại: <a th:href="${material.fileUrl}" target="_blank" th:text="${#strings.substringAfter(material.fileUrl,'/')}"></a></span>
+                                </div>
+                                <input type="file" class="form-control" id="url" th:field="*{file}">
+                            </div>
+
+                            <input type="hidden" th:field="*{id}" />
+
+                            <button type="submit" class="btn btn-success w-100">
+                                <span th:if="${material.id == null}">Thêm mới</span>
+                                <span th:if="${material.id != null}">Cập nhật</span>
+                            </button>
+
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
-    <h1 class="text-info text-center mt-2">QUẢN LÝ TÀI LIỆU</h1>
-
-    <form th:action="@{/materials}" method="post" enctype="multipart/form-data" th:object="${material}">
-
-        <div class="form-floating mb-3">
-            <input type="text" class="form-control" id="name"  placeholder="Tên tài liệu" th:field="*{name}">
-            <label for="name">Tên tài liệu</label>
-        </div>
-
-        <div class="form-floating mb-3">
-            <textarea class="form-control" id="description"  placeholder="Mô tả"
-                      style="height: 120px" th:field="*{description}"></textarea>
-            <label for="description">Mô tả</label>
-        </div>
-        <div class="form-floating mb-3">
-            <div class="form-floating mb-3">
-                <select class="form-select" name="topicId" id="topicId" th:field="*{topicId.id}">
-                    <option value="">-- Chọn topic --</option>
-                    <option th:each="t : ${topics}"
-                            th:value="${t.id}"
-                            th:text="${t.name}">
-                    </option>
-                </select>
-                <label for="topicId">Topic</label>
-            </div>
-
-            <div class="form-floating mb-3">
-                <select class="form-select" id="levelId" name="levelId" th:field="*{levelId.id}">
-                    <option value="">-- Chọn level --</option>
-                    <option th:each="lv : ${learningLevel}"
-                            th:value="${lv.id}"
-                            th:text="${lv.name}"></option>
-
-                </select>
-                <label for="levelId">Level</label>
-            </div>
-            
-            <div class="form-floating mb-3">
-                <input type="file" class="form-control" id="url" th:field="*{file}">
-            </div>
-            <input type="hidden" th:field="*{id}" />
-            <input type="hidden" th:value="*{file}" />
-            <button type="submit" class="btn btn-success w-100">
-                <span th:if="${material.id == null}">Thêm mới</span>
-                <span th:if="${material.id != null}">Cập nhật</span>
-            </button>
-
-    </form>
 
     <div th:replace="base :: footer"></div>
 </body>

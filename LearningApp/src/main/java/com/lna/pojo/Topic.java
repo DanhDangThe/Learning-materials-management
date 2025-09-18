@@ -4,6 +4,7 @@
  */
 package com.lna.pojo;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.Basic;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -46,9 +47,11 @@ public class Topic implements Serializable {
     @Column(name = "description")
     private String description;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "topicId")
+    @JsonIgnore
     private Set<Material> materialSet;
     @JoinColumn(name = "subject_id", referencedColumnName = "id")
     @ManyToOne(optional = false)
+    @JsonIgnore
     private Subject subjectId;
 
     public Topic() {

@@ -28,8 +28,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 @Transactional
 public class MaterialRepositoryImpl implements MaterialRepository {
-    
-    
+
     private static final int PAGE_SIZE = 6;
     @Autowired
     private LocalSessionFactoryBean factory;
@@ -56,12 +55,18 @@ public class MaterialRepositoryImpl implements MaterialRepository {
             String levelId = params.get("levelId");
             if (levelId != null && !levelId.isEmpty()) {
                 predicates.add(
-                    b.equal(root.get("levelId").get("id"), Integer.parseInt(levelId))
+                        b.equal(root.get("levelId").get("id"), Integer.parseInt(levelId))
                 );
             }
+
+            String uploaderId = params.get("uploaderId");
+            if (uploaderId != null && !uploaderId.isEmpty()) {
+                predicates.add(b.equal(root.get("uploaderId").get("id"), Integer.parseInt(uploaderId)));
+            }
+
             if (!predicates.isEmpty()) {
-            q.where(predicates.toArray(new Predicate[0]));
-        }
+                q.where(predicates.toArray(new Predicate[0]));
+            }
         }
         Query query = s.createQuery(q);
 
@@ -75,26 +80,32 @@ public class MaterialRepositoryImpl implements MaterialRepository {
 
         return query.getResultList();
     }
-    
+
     @Override
-    public void addOrUpdatdeMaterial(Material m){
+    public void addOrUpdatdeMaterial(Material m) {
         Session s = this.factory.getObject().getCurrentSession();
         Date now = new Date();
-        if(m.getId() == null) {
+        if (m.getId() == null) {
             m.setUploadedAt(now);
-        m.setUpdatedAt(now);
+            m.setUpdatedAt(now);
             s.persist(m);
         } else {
             m.setUpdatedAt(now);
             s.merge(m);
         }
     }
-    
+
     @Override
     public Material getMaterialById(int id) {
         Session s = this.factory.getObject().getCurrentSession();
         return s.get(Material.class, id);
     }
-
+    
+    @Override
+    public void deleteMaterial(int id) {
+        Session s = this.factory.getObject().getCurrentSession();
+        Material m = this.getMaterialById(id);
+        s.remove(m);
+    }
 
 }

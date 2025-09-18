@@ -7,11 +7,13 @@ import { Alert, Button, Form } from "react-bootstrap";
 import MySpinner from "../layout/MySpinner";
 
 const Login = () => {
+
     const [user, setUser] = useState({ username: "", password: "" });
     const [loading, setLoading] = useState(false);
     const [err, setErr] = useState();
     const nav = useNavigate();
     const [, dispatch] = useContext(MyUserContext);
+
     const [q] = useSearchParams();
 
     const validate = () => {
@@ -20,7 +22,9 @@ const Login = () => {
             return false;
         }
         return true;
+
     };
+
 
     const login = async (e) => {
         e.preventDefault();

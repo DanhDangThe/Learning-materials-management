@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.lna.filters;
 
 import com.lna.utils.JwtUtils;
@@ -18,65 +14,59 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-/**
- *
- * @author LAPTOP
- */
 public class JwtFilter implements Filter {
-
     @Override
     public void doFilter(ServletRequest request, ServletResponse response, FilterChain chain) throws IOException, ServletException {
         HttpServletRequest httpRequest = (HttpServletRequest) request;
+        HttpServletResponse httpResponse = (HttpServletResponse) response;
         String uri = httpRequest.getRequestURI();
+        String ctx = httpRequest.getContextPath();
 
-        if (uri.startsWith(httpRequest.getContextPath() + "/api/enrollment-payment/vnpay-return")) {
-            chain.doFilter(request, response);
-            return;
-        }
-        if (uri.startsWith(httpRequest.getContextPath() + "/api/classrooms") && httpRequest.getMethod().equals("GET")) {
-            chain.doFilter(request, response);
-            return;
-        }
-        // KHÔNG kiểm tra JWT với các API đăng nhập, đăng ký
-        if (uri.startsWith(httpRequest.getContextPath() + "/api/login")
-                || uri.startsWith(httpRequest.getContextPath() + "/api/users")) {
+        // Các API public (không cần JWT)
+        boolean isPublic =
+            uri.startsWith(ctx + "/api/login") ||
+            uri.startsWith(ctx + "/api/users") ||
+            (uri.startsWith(ctx + "/api/classrooms") && httpRequest.getMethod().equals("GET")) ||
+            (uri.startsWith(ctx + "/api/materials") && httpRequest.getMethod().equals("GET")) ||
+            (uri.startsWith(ctx + "/api/exams") && httpRequest.getMethod().equals("GET")) ||
+            uri.startsWith(ctx + "/api/enrollment-payment/vnpay-return");
+
+        // Nếu là API public, cho qua
+        if (isPublic) {
             chain.doFilter(request, response);
             return;
         }
 
-        // Chỉ kiểm tra JWT với các API còn lại
-        if (uri.startsWith(httpRequest.getContextPath() + "/api")) {
+        // Nếu là API cần bảo vệ (ví dụ: /api/secure/** hoặc các API khác)
+        if (uri.startsWith(ctx + "/api")) {
             String header = httpRequest.getHeader("Authorization");
             if (header == null || !header.startsWith("Bearer ")) {
-                ((HttpServletResponse) response).sendError(HttpServletResponse.SC_UNAUTHORIZED, "Missing or invalid Authorization header.");
+                httpResponse.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Missing or invalid Authorization header.");
                 return;
-            } else {
-                String token = header.substring(7);
-                try {
-                    String username = JwtUtils.validateTokenAndGetUsername(token);
-                    if (username != null) {
-                        httpRequest.setAttribute("username", username);
-
-                        // Gán quyền mặc định
-                        UsernamePasswordAuthenticationToken authentication
-                                = new UsernamePasswordAuthenticationToken(
-                                        username,
-                                        null,
-                                        List.of(new SimpleGrantedAuthority("ROLE_USER"))
-                                );
-
-                        SecurityContextHolder.getContext().setAuthentication(authentication);
-                        chain.doFilter(request, response);
-                        return;
-                    }
-                } catch (Exception e) {
-                    // Log lỗi
-                }
             }
-            ((HttpServletResponse) response).sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token không hợp lệ hoặc hết hạn");
+            String token = header.substring(7);
+            try {
+                String username = JwtUtils.validateTokenAndGetUsername(token);
+                if (username != null) {
+                    httpRequest.setAttribute("username", username);
+                    UsernamePasswordAuthenticationToken authentication =
+                        new UsernamePasswordAuthenticationToken(
+                            username,
+                            null,
+                            List.of(new SimpleGrantedAuthority("ROLE_USER"))
+                        );
+                    SecurityContextHolder.getContext().setAuthentication(authentication);
+                    chain.doFilter(request, response);
+                    return;
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            httpResponse.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Token không hợp lệ hoặc hết hạn");
             return;
         }
 
+        // Các request khác (không phải /api), cho qua
         chain.doFilter(request, response);
     }
 }
