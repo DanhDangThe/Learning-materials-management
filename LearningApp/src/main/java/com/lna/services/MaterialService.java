@@ -16,4 +16,5 @@ public interface MaterialService {
     List<Material> getMaterials(Map<String, String> params);
     void addOrUpdatdeMaterial(Material m);
     Material getMaterialById(int id);
+    void deleteMaterial(int id);
 }

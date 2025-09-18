@@ -100,5 +100,12 @@ public class MaterialRepositoryImpl implements MaterialRepository {
         Session s = this.factory.getObject().getCurrentSession();
         return s.get(Material.class, id);
     }
+    
+    @Override
+    public void deleteMaterial(int id) {
+        Session s = this.factory.getObject().getCurrentSession();
+        Material m = this.getMaterialById(id);
+        s.remove(m);
+    }
 
 }

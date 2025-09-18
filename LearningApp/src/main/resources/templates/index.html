@@ -1,23 +1,5 @@
 <!<!doctype html>
 
-<style>
-    .dropdown-submenu {
-        position: relative;
-    }
-
-    .dropdown-submenu > .dropdown-menu {
-        top: 0;
-        left: 100%;
-        margin-top: -1px;
-        display: none;
-    }
-
-    .dropdown-submenu:hover > .dropdown-menu {
-        display: block;
-    }
-
-</style>
-
 <html  xmlns:th="http://www.thymeleaf.org">
     <head>
         <title>Trang chu</title>
@@ -65,7 +47,6 @@
         <table class="table">
             <tr>
                 <th>Tên</th>
-                <th>Mô tả</th>
                 <th>Topic</th>
                 <th>Level</th>
                 <th>Cập nhất gần nhất</th>
@@ -74,7 +55,6 @@
             </tr>
             <tr th:each="m: ${materials}">
                 <td th:text="${m.name}"></td>
-                <td th:text="${m.description}"></td>
                 <td th:text="${m.topicId.name}"></td>
                 <td th:text="${m.levelId.name}"></td>
                 <td th:text="${m.updatedAt}"></td>
@@ -89,12 +69,13 @@
             </td>
                 <td>
                     <a th:href="@{'/materials/' + ${m.id}}" class="Btn btn-info">Cập nhật</a>
-                    <button class="btn btn-danger">Xóa</button>
+                    <button th:onclick="'deleteMaterial(\'' + @{/api/materials/} +${m.id} + '\')'" class="btn btn-danger">Xóa</button>
                 </td>
             </tr>
         </table>
     </main>
         <div th:replace="base :: footer"></div>
+        <script th:src="@{/js/main.js}"></script>
         </body>
 </html>
 

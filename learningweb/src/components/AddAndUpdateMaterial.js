@@ -5,27 +5,27 @@ import Apis, { authApis, endpoints } from "../configs/Apis";
 import { MyUserContext } from "../configs/MyContexts";
 
 const AddAndUpdateMaterial = () => {
-  const { id } = useParams();
+  const { id } = useParams(); 
   const nav = useNavigate();
-  const [user] = useContext(MyUserContext);   // 👈 user đang login
+  const [user] = useContext(MyUserContext);
 
   const [material, setMaterial] = useState({
     name: "",
     description: "",
     topic: "",
     level: "",
+    fileUrl: null, 
   });
-  const [file, setFile] = useState(null); // 👈 file upload
+  const [file, setFile] = useState(null); 
   const [topics, setTopics] = useState([]);
   const [levels, setLevels] = useState([]);
   const [msg, setMsg] = useState(null);
 
-  // Load topics + levels
   useEffect(() => {
     const loadOptions = async () => {
       try {
-        let resTopics = await Apis.get(endpoints["topics"]);
-        let resLevels = await Apis.get(endpoints["levels"]);
+        const resTopics = await Apis.get(endpoints["topics"]);
+        const resLevels = await Apis.get(endpoints["levels"]);
         setTopics(resTopics.data);
         setLevels(resLevels.data);
       } catch (err) {
@@ -35,18 +35,18 @@ const AddAndUpdateMaterial = () => {
     loadOptions();
   }, []);
 
-  // Load material khi edit
   useEffect(() => {
     const loadMaterial = async () => {
       try {
         if (id) {
-          let res = await Apis.get(`${endpoints["materials"]}/${id}`);
+          const res = await authApis().get(`${endpoints["materials"]}/${id}`);
           setMaterial({
-            name: res.data.name,
-            description: res.data.description,
-            topic: res.data.topic?.id || "",
-            level: res.data.level?.id || "",
-          });
+          name: res.data.name || "",
+          description: res.data.description || "",
+          topic: res.data.topic?.id?.toString() || "",  
+          level: res.data.level?.id?.toString() || "",  
+          fileUrl: res.data.fileUrl || null,
+        });
         }
       } catch (err) {
         console.error(err);
@@ -60,28 +60,27 @@ const AddAndUpdateMaterial = () => {
   };
 
   const handleFileChange = (e) => {
-    setFile(e.target.files[0]);
+    setFile(e.target.files[0]); 
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     try {
-      let form = new FormData();
+      const form = new FormData();
       form.append("name", material.name);
       form.append("description", material.description);
-      form.append("topic", material.topic);
-      form.append("level", material.level);
-      form.append("uploader", user.id); // 👈 set uploader hiện tại
+      form.append("topicId.id", material.topic);
+      form.append("levelId.id", material.level);
       if (file) form.append("file", file);
 
       if (id) {
-        await authApis().put(`${endpoints["materials"]}/${id}`, form, {
+        await authApis().put(`${endpoints["matesecureMaterialsrial"]}/${id}`, form, {
           headers: { "Content-Type": "multipart/form-data" },
         });
         setMsg("Cập nhật học liệu thành công!");
       } else {
-        await authApis().post(endpoints["materials"], form, {
+        await authApis().post(endpoints["secureMaterials"], form, {
           headers: { "Content-Type": "multipart/form-data" },
         });
         setMsg("Thêm học liệu thành công!");
@@ -125,6 +124,14 @@ const AddAndUpdateMaterial = () => {
 
         <Form.Group className="mb-3">
           <Form.Label>Chọn file</Form.Label>
+          {material.fileUrl && !file && (
+            <div className="mb-2">
+              File hiện tại:{" "}
+              <a href={material.fileUrl} target="_blank" rel="noreferrer">
+                Download
+              </a>
+            </div>
+          )}
           <Form.Control type="file" onChange={handleFileChange} />
         </Form.Group>
 

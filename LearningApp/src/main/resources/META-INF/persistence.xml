@@ -16,5 +16,8 @@
     <class>com.lna.pojo.Question</class>
     <class>com.lna.pojo.ExamAttempt</class>
     <class>com.lna.pojo.ExamAttempt_1</class>
+    <class>com.lna.pojo.Payment</class>
+    <class>com.lna.pojo.Enrollment_1</class>
+    <class>com.lna.pojo.Classroom_1</class>
   </persistence-unit>
 </persistence>

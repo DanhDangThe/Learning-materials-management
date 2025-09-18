@@ -8,6 +8,7 @@ export const endpoints = {
     'topicsBySubject': (subjectId) => `/topics/${subjectId}`,
     'levels': "/levels",
     'materials': '/materials',
+    'secureMaterials': '/secure/materials',
     'register': '/users',
     'login': '/login',
     'profile': '/secure/profile',
@@ -17,7 +18,6 @@ export const endpoints = {
     'examAttempts': "/secure/exam-attempts",
     'examAttemptsByUser': (userId) => `/exam-attempts/${userId}`,
     'materialsByUser': (userId) => `/materials/user/${userId}`,
-    'materials': '/secure/material'
 
 } 
 export const authApis = () => {

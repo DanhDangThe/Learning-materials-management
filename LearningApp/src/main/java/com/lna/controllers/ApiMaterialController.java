@@ -15,12 +15,15 @@ import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -67,12 +70,47 @@ public class ApiMaterialController {
             @ModelAttribute Material m,
             @RequestParam(value = "file", required = false) MultipartFile file) {
 
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
+        User uploader = userRepo.getUserByUsername(username);
+
+        m.setUploaderId(uploader);
+
         if (file != null && !file.isEmpty()) {
             m.setFile(file);
         }
-        this.mateService.addOrUpdatdeMaterial(m);
+
+        mateService.addOrUpdatdeMaterial(m);
+
         return new ResponseEntity<>("Saved successfully", HttpStatus.CREATED);
     }
 
+    @PutMapping("/secure/material/{id}")
+    public ResponseEntity<String> updateMaterial(
+            @PathVariable int id,
+            @ModelAttribute Material m,
+            @RequestParam(value = "file", required = false) MultipartFile file) {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        String username = auth.getName();
+        User uploader = userRepo.getUserByUsername(username);
+
+        m.setUploaderId(uploader);
+        m.setId(id);
+
+        if (file != null && !file.isEmpty()) {
+            m.setFile(file);
+        }
+
+        mateService.addOrUpdatdeMaterial(m);
+        return ResponseEntity.ok("Updated successfully");
+    }
+    
+    
+    @DeleteMapping("/materials/{materialId}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable(value = "materialId") int id){
+        this.mateService.deleteMaterial(id);
+    }
 
 }

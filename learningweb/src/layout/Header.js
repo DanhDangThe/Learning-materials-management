@@ -65,7 +65,7 @@ const Header = () => {
 
             <Nav.Link as={Link} to="/exams">Thi thử & ôn tập</Nav.Link>
             {user && <Nav.Link as={Link} to="/managerMaterials">Quản lý tài liệu</Nav.Link>}
-            {user && <Nav.Link as={Link} to="/results">Lịch sử học tập</Nav.Link>}
+            {user && <Nav.Link as={Link} to="/resuilts">Lịch sử học tập</Nav.Link>}
           </Nav>
 
           <Nav className="ms-auto">

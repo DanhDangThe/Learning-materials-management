@@ -37,22 +37,33 @@ public class MaterialServiceImpl implements MaterialService {
 
     @Override
     public void addOrUpdatdeMaterial(Material m) {
-        if (!m.getFile().isEmpty()) {
-            Map res;
+        if (m.getFile() != null && !m.getFile().isEmpty()) {
             try {
-                res = cloudinary.uploader().upload(m.getFile().getBytes(), ObjectUtils.asMap("resource_type", "auto"));
-
+                Map res = cloudinary.uploader().upload(m.getFile().getBytes(),
+                        ObjectUtils.asMap("resource_type", "auto"));
                 m.setFileUrl(res.get("secure_url").toString());
             } catch (IOException ex) {
                 Logger.getLogger(MaterialServiceImpl.class.getName()).log(Level.SEVERE, null, ex);
             }
-        } 
+        } else {
+            Material old = this.mateRepo.getMaterialById(m.getId());
+            if (old != null) {
+                m.setFileUrl(old.getFileUrl());
+            }
+        }
         this.mateRepo.addOrUpdatdeMaterial(m);
     }
 
     @Override
     public Material getMaterialById(int id) {
-            return this.mateRepo.getMaterialById(id);
+        return this.mateRepo.getMaterialById(id);
     }
+
+    @Override
+    public void deleteMaterial(int id) {
+            this.mateRepo.deleteMaterial(id);
+    }
+    
+    
 
 }

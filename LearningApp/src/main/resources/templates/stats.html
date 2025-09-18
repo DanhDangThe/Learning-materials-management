@@ -1,0 +1,86 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Thống kê doanh thu</title>
+    <th:block th:replace="base :: resoures"></th:block>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<div th:replace="base :: header"></div>
+
+<main class="container mt-4">
+    <h2 class="mb-4">Thống kê doanh thu</h2>
+
+    <form method="get" action="/stats" class="mb-4">
+        <div class="row g-3 align-items-center">
+            <div class="col-auto">
+                <label for="year" class="col-form-label">Năm:</label>
+            </div>
+            <div class="col-auto">
+                <input id="year" type="number" name="year" th:value="${selectedYear}"
+                       min="2000" max="2100" class="form-control"/>
+            </div>
+
+            <div class="col-auto">
+                <button type="submit" class="btn btn-primary">Xem thống kê</button>
+            </div>
+        </div>
+    </form>
+
+    <hr/>
+    <h3>Thống kê theo tháng (năm <span th:text="${selectedYear}"></span>)</h3>
+    <div class="row">
+        <div class="col-md-6">
+            <table class="table table-bordered">
+                <thead class="table-primary">
+                <tr>
+                    <th>Tháng</th>
+                    <th>Doanh thu</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${statsByMonth}">
+                    <td th:text="${row[0]}"></td>
+                    <td th:text="${#numbers.formatInteger(row[1], 0, 'POINT')}"></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="col-md-6">
+            <canvas id="chartMonth"></canvas>
+        </div>
+    </div>
+</main>
+
+<div th:replace="base :: footer"></div>
+<script th:src="@{/js/main.js}"></script>
+
+<script th:inline="javascript">
+    window.onload = function () {
+        let monthStats = /*[[${statsByMonth}]]*/ [];
+        let monthLabels = monthStats.map(o => "Tháng " + o[0]);
+        let monthData = monthStats.map(o => o[1]);
+
+        new Chart(document.getElementById('chartMonth'), {
+            type: 'bar',
+            data: {
+                labels: monthLabels,
+                datasets: [{
+                    label: 'Doanh thu (VND)',
+                    data: monthData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)'
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: { callback: v => v.toLocaleString() + " VND" }
+                    }
+                }
+            }
+        });
+    }
+</script>
+</body>
+</html>
