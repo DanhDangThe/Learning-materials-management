@@ -25,6 +25,7 @@ export const endpoints = {
     examAttempts: "/secure/exam-attempts",
     examAttemptsByUser: (userId) => `/exam-attempts/${userId}`,
     materialsByUser: (userId) => `/materials/user/${userId}`,
+    feedbacksByMaterial: (materialId) => `/materials/${materialId}/feedbacks`,
 };
 
 // Axios bình thường cho các request không cần auth
